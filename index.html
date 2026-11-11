@@ -614,101 +614,138 @@ work. If not, see <https://creativecommons.org/licenses/by-sa/4.0/>.
 		account from a supported platform. This is not necessary for this guide.
 	</p>
 	<h3>Using the Wine Manager</h3>
-	<p>
-		On the left side, there is a tab labeled "Wine Manager". Click it
-		to reveal two lists. Each list contains various specific versions of
-		<code>Proton-CachyOS</code> and <code>GE-Proton</code>.
-	</p>
-	<p>
-		In theory, most of the specific versions of either
-		version of Proton should be able to run most of the Touhou games
-		without much issue.
-	</p>
-	<p>
-		However, this guide recommends installing the
-		<b>latest version of GE-Proton</b>,
-		since it has been reported by various users to be one of the
-		better supported versions of Wine.
-	</p>
-	<p>
-		To see all the the downloadable versions of GE-Proton, click on the
-		"GE-Proton" tab near the top of the page. It should be the
-		topmost entry in the list.
-	</p>
-	<p>
-		Install it by clicking on the rightmost download button in the
-		"Actions" column.
-	</p>
+	<ol>
+		<li>
+			<p>
+				On the left side, there is a tab labeled "Wine Manager". Click it
+				to reveal two lists.
+			</p>
+			<p>
+				Each list contains various specific versions of
+				<code>Proton-CachyOS</code> and <code>GE-Proton</code>.
+			</p>
+			<p>
+				In theory, most of the specific versions of either
+				version of Proton should be able to run most of the Touhou games
+				without much issue.
+			</p>
+			<p>
+				However, this guide recommends installing the
+				<b>latest version of GE-Proton</b>,
+				since it has been reported by various users to be one of the
+				better supported versions of Wine.
+			</p>
+		</li>
+		<li>
+			<p>
+				To see all the the downloadable versions of GE-Proton, click on the
+				"GE-Proton" tab near the top of the page. It should be the
+				topmost entry in the list.
+			</p>
+		</li>
+		<li>
+			<p>
+				Install it by clicking on the rightmost download button in the
+				"Actions" column.
+			</p>
+		</li>
+	</ol>
 	<h3>Adding a game</h3>
-	<p>
-		Navigate to <b>Library</b> and click on the <b>ADD GAME</b> button.
-	</p>
-	<p>
-		Once you enter the name of the game, Heroic will automatically
-		search <a href="https://www.steamgriddb.com/">SteamGridDB</a> for
-		cover art of your game. Note that this may include non-official
-		images being automatically chosen for your game.
-		Otherwise you can choose a local image or another image from
-		SteamGridDB.
-	</p>
-	<p>
-		Choose <b>Windows</b> for the platform version to install.
-		Expand the <b>Show Wine Settings</b> dropdown bar for more
-		detailed settings.
-	</p>
-	<p>
-		It is not recommended to use a shared Wine prefix, since it can cause
-		problems if their dependencies conflict with each other.
-	</p>
-	<p>
-		Likewise, it is best not to change the <b>WinePrefix</b> format
-		(<code class="blocksmall">/home/yourname/Games/Heroic/Prefixes/Title</code> by default)
-		in order to keep the process consistent.
-	</p>
-	<p>
-		You can choose a specific Wine runner under <b>Wine version</b>.
-		The default option should be the best.
-	</p>
-	<p>
-		The main difference between the various ways to run the Touhou games
-		is largely determined by the <b>Select Executable</b> field.
-	</p>
-	<p>
-		If the displayed path to the executable contains pseudo-random numbers
-		and letters (not the exact intended path), that means Heroic does not
-		have access to the directory. For the Flatpak version, this can be
-		fixed with Flatseal.
-	</p>
-	<p>
-		Unless you intend to install from the CD of a Touhou game into one of
-		the Wine prefixes, it is recommended to select <b>FINISH</b>
-		after you have finished adding your game.
-	</p>
-	<h4>Vanilla Touhou (no patches)</h4>
-	<p>
-		Simply enter the path to the game's <code>.exe</code> program.
-	</p>
-	<p><i><small>
-		A solution towards running game with the Japanese locale has not been
-		found for Heroic yet.
-	</small></i></p>
-	<h4>Touhou with Vsync patches</h4>
-	<p>
-		Simply enter the path to the location of the <code>vpatch.exe</code>
-		program.
-	</p>
-	<h4>Touhou with THCRAP patches</h4>
-	<p>
-		Enter the path to your <code class="blocksmall">thcrap_loader.exe</code>,
-		program. Select <b>FINISH</b>, then right click
-		on the added game's Library entry before choosing <b>Settings</b>.
-	</p>
-	<p>
-		In the <b>Advanced</b> tab, set the <b>Game Arguments</b> to be
-		<code class="blocksmall">example.js thXX</code>,
-		where <code>example.js</code> is your preferred patch or
-		custom patch stack, and <code>thXX</code> is your corresponding game.
-	</p>
+	<ol>
+		<li>
+			<p>
+				Navigate to <b>Library</b> and click on the <b>ADD GAME</b> button.
+			</p>
+		</li>
+		<li>
+			<p>
+				Once you enter the name of the game, Heroic will automatically
+				search <a href="https://www.steamgriddb.com/">SteamGridDB</a> for
+				cover art of your game.
+			</p>
+			<p>
+				Note that this may include non-official
+				images being automatically chosen for your game.
+			</p>
+			<p>
+				Otherwise you can choose a local image or another image from
+				SteamGridDB.
+			</p>
+		</li>
+		<li>
+			<p>
+				Choose <b>Windows</b> for the platform version to install.
+			</p>
+		</li>
+		<li>
+			<p>
+				Expand the <b>Show Wine Settings</b> dropdown bar for more
+				detailed settings.
+			</p>
+			<p>
+				It is not recommended to use a shared Wine prefix, since it can cause
+				problems if their dependencies conflict with each other.
+			</p>
+			<p>
+				Likewise, it is best not to change the <b>WinePrefix</b> format
+				(<code class="blocksmall">/home/yourname/Games/Heroic/Prefixes/Title</code> by default)
+			</p>
+		</li>
+		<li>
+			<p>
+				Choose a specific Wine runner under <b>Wine version</b>.
+				The default option (GE-Proton-Latest) should be a consistently decent choice.
+			</p>
+		</li>
+		<li>
+			<p>
+				The path you will enter for the <b>Select Executable</b> field
+				will depend on how you want to run your Touhou game.
+			</p>
+			<h4>Vanilla Touhou (no patches)</h4>
+			<p>
+				Simply enter the path to the game's <code>.exe</code> program.
+			</p>
+			<p><i><small>
+				A solution towards running EoSD with the Japanese locale has not been
+				found for Heroic yet.
+			</small></i></p>
+			<h4>Touhou with Vsync patches</h4>
+			<p>
+				Simply enter the path to the location of the
+				<code class="blocksmall">vpatch.exe</code> program.
+			</p>
+			<h4>Touhou with THCRAP patches</h4>
+			<p>
+				Enter the path to your <code class="blocksmall">thcrap_loader.exe</code>,
+				program. Select <b>FINISH</b>, then right click
+				on the added game's Library entry before choosing <b>Settings</b>.
+			</p>
+			<p>
+				In the <b>Advanced</b> tab, set the <b>Game Arguments</b> to be
+				<code class="blocksmall">example.js thXX</code>,
+				where <code>example.js</code> is your preferred patch or
+				custom patch stack, and <code>thXX</code> is your corresponding game.
+			</p>
+		</li>
+		<li>
+			<p>
+				If the path under <b>Select Executable</b> suddenly displays pseudo-random numbers
+				and letters, that means Heroic does not have access to that directory.
+			</p>
+			<p>
+				For the Flatpak version,
+				this can be fixed by modifying permissions with Flatseal.
+			</p>
+			<p>
+				Specifically, access to your home directory or games directory
+				should be given to Heroic.
+			</p>
+		</li>
+		<li>
+			<p>Select <b>FINISH</b> after you have finished adding your game.</p>
+		</li>
+	</ol>
 	<h2 id="running-touhou-cli">Running from the Command Line</h2>
 	<h3 id="vanilla-touhou-cli">Vanilla Touhou (no patches)<sup>*</sup></h3>
 	<p>Replace <code>thXX.exe</code> with the executable for your specific game:</p>
