@@ -90,7 +90,7 @@ work. If not, see <https://creativecommons.org/licenses/by-sa/4.0/>.
 		by the author for the following Linux distros:
 	</p>
 	<ul>
-		<li>Fedora (44)</li>
+		<li>Fedora (44-45)</li>
 	</ul>
 	<p><small><i>
 		Tested distros in past versions of this guide
@@ -109,7 +109,7 @@ work. If not, see <https://creativecommons.org/licenses/by-sa/4.0/>.
 		Consult the <a href="https://flatpak.org/setup/">official quick setup guide</a>
 		if Flatpak is not already installed on your system.
 	</p>
-	<h2>Lutris</h2>
+	<h2>Wine and Lutris</h2>
 	<h4>Debian/Ubuntu/Linux Mint</h4>
 	<pre><code class="block">sudo apt install wine lutris</code></pre>
 	<h4>Fedora</h4>
@@ -164,12 +164,18 @@ work. If not, see <https://creativecommons.org/licenses/by-sa/4.0/>.
 	</p>
 	<p>Please note the following:</p>
 	<ul>
-		<li><p>Each <code>/your/path/to/</code> is a placeholder for where you installed the software.</p></li>
-		<li><p>Each <code>XX</code> represents the numeral of the Touhou game,
+		<li><p>Each <code class="blocksmall">/your/path/to/</code> is a placeholder for where you installed the software.</p></li>
+		<li><p>Each <code class="blocksmall">XX</code> represents the numeral of the Touhou game,
 			such as <code>06</code> (e.g. th06 for EoSD).</p>
 		</li>
 	</ul>
 	<h2 id="wine-mono-thcrap-setup">Setting up Wine and Mono for THCRAP</h2>
+	<p>
+		This section is for running the THCRAP configuration GUI tool.
+		The actual patch loader program does not require Mono or .NET to run.
+	</p>
+	<h3 id="installing-mono-in-separate-prefix">Installing Mono in a separate prefix</h3>
+	<p class="recommended"><b>Recommended for Lutris and vanilla Wine</b></p>
 	<ol>
 		<li><p>Create a new Wine prefix<sup>*</sup> with the following command:</p>
 			<pre><code class="block">WINEPREFIX=$HOME/.wine-thcrap WINEARCH=win64 winecfg</code></pre>
@@ -190,6 +196,21 @@ work. If not, see <https://creativecommons.org/licenses/by-sa/4.0/>.
 	<p><sup>‡</sup> Directly installing Mono to the prefix can help avoid unforseen distro-related issues.
 		If you have wine-mono installed system-wide, THCRAP might only display a pink screen before closing itself.
 	</p>
+	<h3 id="installing-mono-in-heroic">Installing Mono with a Heroic-generated prefix</h3>
+	<p>
+		Similar steps as above, but run the Mono installer with the
+		Heroic-generated prefix specified as the
+		<code class="blocksmall">WINEPREFIX</code> environment variable.
+	</p>
+	<p>Example command:</p>
+	<pre><code class="block">WINEPREFIX=$HOME/Games/Heroic/Prefixes/THCRAP wine /path/to/wine-mono-VERSION-x86.msi</code></pre>
+	<p>
+		<i>
+			See
+			<a href="#thcrap-config-tool-heroic">this section</a>
+			for adding the configuration tool as a Heroic library entry.
+		</i>
+	</p>
 	<h2 id="thcrap-config-tool-setup">Setup of the THCRAP configuration tool</h2>
 	<ol>
 		<li><p>Download the main
@@ -207,6 +228,12 @@ work. If not, see <https://creativecommons.org/licenses/by-sa/4.0/>.
 					<pre><code class="block">unzip thcrap.zip -d $HOME/yourname/Downloads/thcrap</code></pre>
 				</li>
 			</ul>
+		</li>
+		<li>
+			<p>
+				It is recommended to move the <code>thcrap</code> directory
+				to the same directory as all of your Touhou games.
+			</p>
 		</li>
 	</ol>
 	<h3 id="thcrap-config-tool-lutris">Using Lutris</h3>
@@ -233,12 +260,73 @@ work. If not, see <https://creativecommons.org/licenses/by-sa/4.0/>.
 		which allows you to download new patches and locate the games.
 		Meanwhile, <code>thcrap_loader.exe</code> is the actual program that applies patches to the Touhou games.
 	</p>
+	<h3 id="thcrap-config-tool-heroic">Using Heroic</h3>
+	<ol>
+		<li>
+			<p>
+				Open the Heroic Game Launcher. If it is your first time launching the program,
+				it will prompt you to log in to connect your games.
+				Ignore it and click on <b>the "Libary" tab</b> on the lefthand side.
+			</p>
+		</li>
+		<li>
+			<p>
+				Click on the <b>ADD GAME</b> button to add a new program to the library.
+			</p>
+		</li>
+		<li>
+			<p>
+				Enter a name such as "THCRAP" for the Game/App Title.
+			</p>
+		</li>
+		<li>
+			<p>
+				Select <b>Windows</b> as the platform version to install.
+			</p>
+		</li>
+		<li>
+			<p>
+				Click on the <b>Show Wine Settings</b> dropdown bar to choose
+				a Wine prefix and version.
+			</p>
+			<p>
+				By default, Heroic will automatically create a separate
+				Wine prefix for every game you add to the library.
+			</p>
+			<p>
+				However, you can also specify a path to an existing prefix,
+				such as the example prefix
+				<code class="blocksmall">.wine-thcrap</code>
+				shown in
+				<a href="#installing-mono-in-separate-prefix">an earlier section</a>.
+			</p>
+			<p>
+				If you decide to have Heroic generate the prefix, you need to
+				<a href="#installing-mono-in-heroic">install Mono</a>
+				within that prefix <i>after</i> finishing the last step.
+			</p>
+		</li>
+		<li>
+			<p>
+				Choose <b>GE-Proton-Latest</b>
+				if not already chosen as the default Wine version.
+			</p>
+		</li>
+		<li>
+			Specify the
+			<code class="blocksmall">/path/to/your/thcrap.exe</code>
+			for the <b>Select Executable</b> field.
+		</li>
+		<li>
+			<p>Click on the <b>FINISH</b> button.</p>
+		</li>
+	</ol>
 	<h3 id="thcrap-config-tool-cli">Using the command line</h3>
 	<p>Use the Wine prefix you created for THCRAP earlier. Run:</p>
 	<pre><code class="block">WINEPREFIX=$HOME/.wine-thcrap wine /your/path/to/thcrap/thcrap.exe</code></pre>
 	<h2 id="installing-patches-with-thcrap">Installing patches with the THCRAP configuration tool</h2>
 	<ol>
-		<li><p>Run the THCRAP configuration tool via Lutris.</p></li>
+		<li><p>Run the THCRAP configuration tool through the CLI, Lutris, or Heroic.</p></li>
 		<li><p>
 			On the welcome screen, click next.
 			By default, THCRAP will ask you to choose a patch based on your system's default language.
@@ -426,8 +514,8 @@ work. If not, see <https://creativecommons.org/licenses/by-sa/4.0/>.
 	<h1 id="running-touhou">Running the Touhou games</h1>
 	<p>Please note the following:</p>
 	<ul>
-		<li><p>Each <code>/your/path/to/</code> is a placeholder for where you installed the software.</p></li>
-		<li><p>Each <code>XX</code> represents the numeral of the Touhou game,
+		<li><p>Each <code class="blocksmall">/your/path/to/</code> is a placeholder for where you installed the software.</p></li>
+		<li><p>Each <code class="blocksmall">XX</code> represents the numeral of the Touhou game,
 			such as <code>06</code>. (e.g. th06 for EoSD)</p>
 		</li>
 	</ul>
