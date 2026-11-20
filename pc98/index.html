@@ -167,7 +167,7 @@ work. If not, see <https://creativecommons.org/licenses/by-sa/4.0/>.
 	<h3>Cons</h3>
 	<ul>
 		<li><p>Performance issues are known to be worse, especially on older hardware</p></li>
-		<li><p>Only supports <code>.hdi</code> and <code>.fdi</code> files</p></li>
+		<li><p>Does not support directly running loose files or mounting directories</p></li>
 		<li><p>Controller inputs are emulated keyboard inputs in RetroArch</p></li>
 		<li><p>MIDI setup is significantly more difficult, if not nonexistent</p></li>
 		<li><p>Successfully building from source often fails, even with patches</p></li>
@@ -423,7 +423,7 @@ memsize = 16</code></pre>
 		welcome banner for faster performance.
 	</p>
 	<pre><code class="block">fastbioslogo = true
-startbanner  = true</code></pre>
+startbanner  = false</code></pre>
 	<h2>[joystick] settings</h2>
 	<h3>Autofire</h3>
 	<p>
@@ -1918,8 +1918,10 @@ sed 's|#include &lt;SDL3/SDL.h&gt;|#include &lt;SDL2/SDL.h&gt;|g' -i compiler_ba
 			and
 			<a href="https://github.com/daichungus/touhoulinuxguide">GitHub</a>
 		</p>
-		<p id="last-updated"></p>
-		<script src="../js/time.js"></script>
+		<hr class="light">
+		Last updated: 2026-11-20 -- Fixed typos about startbanner and np2kai supported file formats, add changelog
+		<br>
+		Previous update: 2026-10-16 -- Small restructuring of environment setup
 	</footer>
 </body>
 
