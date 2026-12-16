@@ -49,18 +49,24 @@ work. If not, see <https://creativecommons.org/licenses/by-sa/4.0/>.
 		<li>Every possible setup or edge case</li>
 		<li>Running the games through Steam</li>
 		<li>How to obtain copies of the games</li>
-		<li>How to run the games on an actual PC-98 machine</li>
+		<li>How to run the games on an actual NEC PC-98 machine</li>
 		<li>
 			Decompilation or porting projects
-			(e.g. <a href="https://rec98.nmlgc.net/">ReC98</a> and <a href="https://github.com/KyoriAsh/uth05win">uth05win</a>)
+			(e.g. <a href="https://rec98.nmlgc.net/">ReC98</a>
+			and
+			<a href="https://github.com/KyoriAsh/uth05win">uth05win</a>)
 		</li>
-		<li>Fanmade patches, static or dynamic (e.g. the English patch, Azinn's PoDD Replay patch)</li>
+		<li>
+			Fanmade patches, static or dynamic
+			(e.g. Jeepy's English patch, Azinn's PoDD Replay patch)
+		</li>
 		<li>Controller setup</li>
 		<li>Gameplay strategies</li>
-		<li>Fangames and Non-Touhou PC-98 games</li>
+		<li>Fangames and non-Touhou PC-98 games</li>
 	</ul>
 	<p>
-		The goal here is to get most users running their PC-98 Touhou games
+		The goal here is to get most users
+		to set up and run their PC-98 Touhou games
 		without too many headaches.
 	</p>
 	<p>
@@ -95,11 +101,11 @@ work. If not, see <https://creativecommons.org/licenses/by-sa/4.0/>.
 		distros on 64-bit x86 machines:
 	</p>
 	<ul>
-		<li>Fedora (44-45)</li>
+		<li>Fedora (45)</li>
 	</ul>
 	<p><small><i>
 		Tested distros in past versions of this guide
-		include Fedora 43, Linux Mint 22.2, Arch Linux (2026.01.01);
+		include Fedora 43-44, Linux Mint 22.2, and Arch Linux (2026.01.01);
 		some steps may still be the same for newer versions
 		of these distros but have not been tested yet.
 	</i></small></p>
@@ -138,7 +144,10 @@ work. If not, see <https://creativecommons.org/licenses/by-sa/4.0/>.
 		Hence, this guide will mainly cover setup of two
 		Linux-native emulators in detail:
 	</b></p>
-	<h2><b>DOSBox-X</b> (<a href="#dosbox-x-setup">skip to setup</a>)</h2>
+	<h2>
+		<a href="https://dosbox-x.software">DOSBox-X</a>
+		(<a href="#dosbox-x-setup">skip to setup</a>)
+	</h2>
 	<h3>Pros</h3>
 	<ul>
 		<li><p>All-around decent choice for most users</p></li>
@@ -156,21 +165,30 @@ work. If not, see <https://creativecommons.org/licenses/by-sa/4.0/>.
 		<li><p>Requires knowledge of basic CLI terminology and concepts</p></li>
 		<li><p>CPU cycle tuning is more manual</p></li>
 	</ul>
-	<h2>Neko Project II Kai (<a href="#np21kai-setup">skip to setup</a>)</h2>
+	<h2>
+		<a href="https://domisan.sakura.ne.jp/article/np2kai/np2kai.html">Neko Project II Kai</a>
+		(<a href="#np21kai-setup">skip to setup</a>)
+	</h2>
 	<h3>Pros</h3>
 	<ul>
 		<li><p>Considered a better choice for serious runs for some people (closer accuracy)</p></li>
 		<li><p>Available as a RetroArch core (better controller support in the menu)</p></li>
 		<li><p>Savestates are significantly easier to save and load</p></li>
-		<li><p>Can be built from source as <code>xnp21kai_sdl</code></p></li>
+		<li><p>Can be built from source as <code>np21kai</code></p></li>
 	</ul>
 	<h3>Cons</h3>
 	<ul>
+		<li><p>
+			Recent versions sometimes have arbitrary behavior,
+			including crackling sounds during and after music is played,
+			and <code>BAT</code> scripts getting stuck in infinite loops
+			after exiting PoDD.
+		</p></li>
 		<li><p>Performance issues are known to be worse, especially on older hardware</p></li>
 		<li><p>Does not support directly running loose files or mounting directories</p></li>
 		<li><p>Controller inputs are emulated keyboard inputs in RetroArch</p></li>
 		<li><p>MIDI setup is significantly more difficult, if not nonexistent</p></li>
-		<li><p>Successfully building from source often fails, even with patches</p></li>
+		<li><p>Successfully building from source sometimes fails, even with patches</p></li>
 	</ul>
 	<h3 id="return-from-emulator">
 		A list of other PC-98 emulators can be found
@@ -180,21 +198,22 @@ work. If not, see <https://creativecommons.org/licenses/by-sa/4.0/>.
 		<h1 id="dosbox-x-setup">DOSBox-X setup</h1>
 	<h2>Installation</h2>
 	<p>Install DOSBox-X through your package manager</p>
-	<p><b>Flatpak</b></p>
+	<h3>Flatpak</h3>
 	<p class="recommended"><b>Recommended option for most users<sup>*</sup></b></p>
 	<pre><code class="block">flatpak install flathub com.dosbox_x.DOSBox-X</code></pre>
-	<p><b>Fedora</b></p>
+	<h3>Fedora</h3>
 	<pre><code class="block">sudo dnf copr enable rob72/DOSBox-X</code></pre>
 	<pre><code class="block">sudo dnf install dosbox-x</code></pre>
-	<p><b>Debian/Ubuntu/Linux Mint<sup>†</sup></b></p>
+	<h3>Debian/Ubuntu/Linux Mint <sup>†</sup></h3>
 	<pre><code class="block">sudo apt install dosbox-x</code></pre>
-	<p><b>Arch Linux<sup>†</sup></b></p>
+	<h3>Arch Linux <sup>†</sup></h3>
 	<p class="warning"><b>
 		Not recommended due to recent malware attacks on the AUR. Use at own risk.
 	</b></p>
-	<pre><code class="block">git clone https://aur.archlinux.org/dosbox-x.git</code></pre>
-	<pre><code class="block">cd dosbox-x &amp;&amp; less PKGBUILD</code></pre>
-	<pre><code class="block">makepkg -si dosbox-x</code></pre>
+	<h4>SDL1</h4>
+	<pre><code class="block">yay -S dosbox-x</code></pre>
+	<h4>SDL2</h4>
+	<pre><code class="block">yay -S dosbox-x-sdl2</code></pre>
 	<p class="recommended"><b><sup>*</sup></b>
 		The Flatpak version helps avoid most inconsistencies between distros
 		and is usually the most up-to-date version,
@@ -523,9 +542,10 @@ A:</code></pre>
 			</p>
 		</li>
 		<li>
-			<h3>AUR package (<a href="#np21kai-arch">skipto</a>)</h3>
+			<h3><a href="https://aur.archlinux.org/packages/np2kai-git">AUR package</a></h3>
 			<p class="warning"><b>
-				Not recommended due to recent malware attacks on the AUR. Use at own risk.
+				Not recommended due to recent malware attacks on the AUR.
+				Use at own risk.
 			</b></p>
 			<p>
 				In addition, the AUR package only helps to automate building
@@ -534,10 +554,7 @@ A:</code></pre>
 			</p>
 		</li>
 		<li>
-			<h3>
-				Building from source / xnp21kai_sdl
-				(<a href="#np21kai-source">skipto</a>)
-			</h3>
+			<h3>Building from <a href="https://github.com/AZO234/NP2kai">source</a></h3>
 			<p class="warning"><i><b>
 				Does not have a "stable" branch or binary releases.
 				Possibly contains bugs, missing features, and arbitrary behavior.
@@ -549,8 +566,8 @@ A:</code></pre>
 				or those who prefer stable and consistently buildable programs.
 			</p>
 			<p>
-				Only choose this if you <i>absolutely desire</i> so,
-				or have no other options.
+				Only choose this if you <i>absolutely desire</i> it,
+				or have no other remaining options.
 			</p>
 		</li>
 	</ul>
@@ -651,270 +668,6 @@ A:</code></pre>
 		</li>
 		<li><p><a href="#adjust-settings-retroarch">Adjust settings before playing</a></p></li>
 	</ol>
-	<h2 id="np21kai-arch">AUR package (Arch Linux)</h2>
-	<p class="warning"><b>
-		Not recommended due to recent malware attacks on the AUR. Use at own risk.
-	</b></p>
-	<p>
-		If you're new to Arch, please consider first reading the Arch Wiki article on
-		<a href="https://wiki.archlinux.org/title/Arch_User_Repository">how to install packages from the AUR</a>,
-		along with the <a href="https://wiki.archlinux.org/title/Makepkg">article on makepkg</a>.
-	</p>
-	<p class="warning"><b>
-		Always inspect the <code>PKGBUILD</code> file before building the project.
-	</b></p>
-	<ol>
-		<li>
-			<p>Install gtk2 from the <a href="https://aur.archlinux.org/packages/gtk2">AUR</a></p>
-			<pre><code class="block">git clone https://aur.archlinux.org/gtk2.git</code></pre>
-			<pre><code class="block">cd gtk2 &amp;&amp; less PKGBUILD</code></pre>
-			<pre><code class="block">makepkg -si gtk2</code></pre>
-		</li>
-		<li>
-			<p>Clone the np21kai repo from the <a href="https://aur.archlinux.org/packages/np2kai-git">AUR</a></p>
-			<pre><code class="block">git clone https://aur.archlinux.org/np2kai-git.git</code></pre>
-			<p>Check the PKGBUILD for security, and <a href="#cmake-options-table">modify the CMake flags</a> if desired. <sup>*</sup></p>
-			<pre><code class="block">cd np2kai-git &amp;&amp; less PKGBUILD</code></pre>
-			<pre><code class="block">makepkg -si np21kai</code></pre>
-		</li>
-		<li><p>Proceed with <a href="#adjust-settings-xnp21kai_sdl">adjusting the necessary settings</a>.</p></li>
-	</ol>
-	<p><sup>*</sup> Currently as of writing, the <code>PKGBUILD</code> should create 6 versions of np21kai by default</p>
-	<ul>
-		<li><code>xnp2kai</code></li>
-		<li><code>xnp21kai_sdl</code></li>
-		<li><code>xnp21kai_HAXM_sdl</code></li>
-	</ul>
-	<p>and their SDL equivalents with the <code>_sdl</code> suffix at the end.</p>
-	<h2 id="np21kai-source">Building from source (xnp21kai_sdl)</h2>
-	<p class="warning"><i>
-		The steps are not up-to-date and highly subject to change. This section is the most flawed part of the guide.
-	</i></p>
-	<p><i>
-		Referenced from the <a href="https://github.com/AZO234/NP2kai/blob/master/README.md">original README document</a>
-		and the <a href="https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=np2kai-git">AUR PKGBUILD file</a>.
-	</i></p>
-	<ol>
-		<li>
-			<p>Install the required programs and libraries</p>
-			<h3>Debian/Ubuntu/Linux Mint</h3>
-			<p class="warning"><i>
-				Installing these libraries may cause some of your programs
-				or dependencies to be automatically removed.
-				Always check what packages will be installed
-				and removed before confirmation.
-			</i></p>
-			<p><code class="block">sudo apt install git build-essential cmake ninja-build nasm libx11-dev libglib2.0-dev libgtk2.0-dev libsdl2-dev
-				libsdl2-mixer-dev libsdl2-ttf-dev libsdl1.2-dev libsdl-mixer1.2-dev libsdl-ttf2.0-dev libusb-1.0-0-dev libfreetype-dev
-				libfontconfig1-dev libssl-dev
-			</code></p>
-			<h3>Fedora</h3>
-			<p><code class="block">sudo dnf group install "development-tools"</code></p>
-			<p>
-				<code class="block">sudo dnf install gcc-c++ cmake ninja-build nasm /usr/lib64/libusb.so SDL-devel SDL_mixer-devel SDL_ttf-devel SDL2-devel SDL2_mixer-devel SDL2_ttf-devel gtk2-devel libX11-devel fontconfig-devel freetype-devel sdl2-compat-devel</code>
-			</p>
-		</li>
-		<li><p>Clone <a href="https://github.com/AZO234/NP2kai">the np21kai repo</a></p>
-			<pre><code class="block">git clone https://github.com/AZO234/NP2kai.git</code></pre>
-		</li>
-		<li><p>Navigate to the repo and prepare for building</p>
-			<pre><code class="block">cd NP2kai</code></pre>
-			<h4>Apply patches and fixes</h4>
-			<p class="warning"><b>
-				Always check commands before running them!
-				THIS GUIDE AND ITS AUTHOR IS NOT RESPONSIBLE FOR ANY DAMAGES INCURRED.
-			</b></p>
-			<pre><code class="block">curl -O https://github.com/AZO234/NP2kai/commit/3d23274eefcf9c494358662539c29eebd8996cbf.patch &amp;&amp; \
-curl -O https://github.com/AZO234/NP2kai/commit/697fac371b414212526aae25e7c9774f167f4ef3.patch &amp;&amp; \
-curl -O https://github.com/amuramatsu/NP2kai/commit/ad781a4db34bc2364a377cc7bd90b3b99fea1459.patch &amp;&amp; \
-patch -p1 -i 3d23274eefcf9c494358662539c29eebd8996cbf.patch &amp;&amp; \
-patch -p1 -i 697fac371b414212526aae25e7c9774f167f4ef3.patch &amp;&amp; \
-patch -p1 -i ad781a4db34bc2364a377cc7bd90b3b99fea1459.patch &amp;&amp; \
-sed '/set(COMMON_C_CXX_FLAGS/s/^/#/g' -i CMakeLists.txt &amp;&amp; \
-sed 's|target_include_directories(NP2kai_SDL2_base INTERFACE|&amp; ${SDL_INCLUDE_DIRS} ${SDL_TTF_INCLUDE_DIRS}|g' -i CMakeLists.txt &amp;&amp; \
-sed 's|SDL2_ttf/SDL_ttf.h|SDL2/SDL_ttf.h|g' -i sdl/fontmng.c -i x/fontmng.c &amp;&amp; \
-sed '1i#include &lt;SDL2/SDL_ttf.h&gt;' -i sdl/fontmng.c &amp;&amp; \
-sed 's|#include &lt;SDL3/SDL.h&gt;|#include &lt;SDL2/SDL.h&gt;|g' -i compiler_base.h</code></pre>
-			<p>If <code>patch</code> tells you that previous patches were detected, enter <code class="blocksmall">y</code>.</p>
-		</li>
-		<li>
-			<p>
-				Create the <code>build</code> directory
-				and create the CMake files.
-			</p>
-			<pre><code class="block">mkdir build</code></pre>
-			<h3>Default build command (X11 and SDL2)</h3>
-			<p><b class="recommended"><i>
-				Recommended for most users, for simplicity ;&#41;
-			</i></b></p>
-			<pre><code class="block">cmake . -B build -DBUILD_X=ON</code></pre>
-			<p>
-				This will create <code>xnp21kai_sdl</code> (legacy X11 support),
-				and <code>sdlnp21kai</code>
-				(more modern version used by RetroArch).
-			</p>
-			<h3>X11 only, no SDL</h3>
-			<pre><code class="block">cmake -S . -B build -DBUILD_X=ON</code></pre>
-			<h3>Full install (X11, SDL2, i286, HAXM)</h3>
-			<p class="warning"><i>
-				Do this only if you want to mirror the AUR on a non-Arch distro
-				or you want all versions, possibly for your own testing.
-			</i></p>
-			<p>
-				You can also use the command below as a reference for
-				fine-tuning (such as installing to <code>~/.local/bin</code>).
-			</p>
-			<pre>
-<code class="block">cmake -S . -B build \
-	-DBUILD_X=ON \
-	-DBUILD_I286=ON \
-	-DBUILD_HAXM=ON \
-	-DUSE_X=ON \
-	-DUSE_SDL=2 \
-	-DUSE_HAXM=OFF \
-	-DUSE_ASYNCCPU=ON \
-	-DUSE_VST3SDK=OFF \
-	-DCMAKE_C_FLAGS="-Wno-implicit-function-declaration -Wno-incompatible-pointer-types -Wno-int-conversion" \
-	-DCMAKE_CXX_FLAGS="-fno-sized-deallocation" \
-	-G Ninja
-</code></pre>
-		<h3 id="cmake-options-table">Handy CMake flag options</h3>
-		<p>The following table contains not all, but noteworthy CMake options</p>
-		<table>
-			<tbody>
-				<tr>
-					<th>CMake flag (with <code class="blocksmall">-D</code> prefix)</th>
-					<th>Default value with just <code class="blocksmall">cmake -D BUILD_X=ON</code></th>
-					<th>Created program(s) if set to <code>ON</code></th>
-					<th>Description</th>
-				</tr>
-				<tr>
-					<td><code>CMAKE_INSTALL_PREFIX</code></td>
-					<td><code>/usr/local</code></td>
-					<td></td>
-					<td>
-						Programs will be installed to <code>/usr/local/bin</code>
-						when running <code>install</code>.<br>
-						The AUR installs them to <code>/usr/bin</code> instead.
-					</td>
-				</tr>
-				<tr>
-					<td><code>BUILD_X</code></td>
-					<td><code>ON</code></td>
-					<td><code>x*</code></td>
-					<td>Creates X11 versions of the following programs.</td>
-				</tr>
-				<tr>
-					<td><code>BUILD_SDL</code></td>
-					<td><code>ON</code></td>
-					<td><code>sdl*</code></td>
-					<td>Creates Wayland versions of the following programs.</td>
-				</tr>
-				<tr>
-					<td><code>USE_SDL</code></td>
-					<td><code>2</code></td>
-					<td></td>
-					<td>Uses SDL2 for the SDL versions of the programs.</td>
-				</tr>
-				<tr>
-					<td><code>BUILD_I286</code></td>
-					<td><code>OFF</code></td>
-					<td>
-						<code>xnp2kai</code>,
-						<br><code>sdlnp2kai</code>
-					</td>
-					<td>
-						If set to <code>ON</code>, creates the i286 version,
-						which can only run 16-bit operating systems and programs.
-					</td>
-				</tr>
-				<tr>
-					<td><code>BUILD_HAXM</code></td>
-					<td><code>OFF</code></td>
-					<td>
-						<code>xnp21kai_ HAXM_sdl</code>,<br>
-						<code>sdlnp21kai_HAXM</code>
-					</td>
-					<td>
-						If set to <code>ON</code>, creates a IA32 version with
-						HAXM, which uses hardware virtualization.<br>
-						Only use this if you want to, and have an Intel CPU that
-						supports HAXM.<br>
-					</td>
-				</tr>
-			</tbody>
-		</table>
-		</li>
-		<li>
-			<p>Build the program. Errors and warnings are normal.</p>
-			<p class="warning"><b>
-				Recent testing suggests that you might only be able to
-				build the program once,</b>
-				with subsequent attempts ending with the error
-				<code class="blocksmall">
-					ninja: build stopped: subcommand failed.
-				</code>
-			</p>
-			<h3>Going into <code>build/</code></h3>
-			<pre><code class="block">cd build/</code></pre>
-			<pre><code class="block">cmake --build .</code></pre>
-			<h3>Without going into <code>build/</code></h3>
-			<pre><code class="block">cmake --build build</code></pre>
-		</li>
-		<li><p>Install the program(s) to the system</p>
-			<h3>Default (while in <code>build/</code>)</h3>
-			<pre><code class="block">sudo make install</code></pre>
-			<h3>Without going into <code>build/</code></h3>
-			<pre><code class="block">sudo cmake --install build</code></pre>
-		</li>
-		<li>
-			Run the program, and
-			<a href="#adjust-settings-xnp21kai_sdl">adjust settings</a>
-			<h3>X11 version</h3>
-			<pre><code class="block">xnp21kai_sdl</code></pre>
-			<h3>Wayland version<sup>†</sup></h3>
-			<pre><code class="block">sdlnp21kai</code></pre>
-		</li>
-	</ol>
-	<p><b>
-		<sup>†</sup>
-		<code>sdlnp21kai</code> has some differences compared to
-		<code>xnp21kai_sdl</code>,
-		but the most important are as follows:
-	</b></p>
-	<ul>
-		<li>
-			<p><b>
-				As of writing, all variants of <code>sdlnp21kai</code> can only
-				be ran from the terminal,
-				while all variants of <code>xnp21kai_sdl</code> have
-				<code>.desktop</code> shortcuts after using the
-				<code class="blocksmall">sudo make install</code> command.
-			</b></p>
-		</li>
-		<li>
-			<p><b>
-			The menu bar is hidden until you press
-			<code class="blocksmall">F11</code>
-			</b></p>
-		</li>
-		<li>
-			<p>
-				<code>sdlnp21kai</code> can properly scale up to fullscreen,
-				but <code>xnp21kai_sdl</code> cannot.
-			</p>
-			<p>
-				Inversely, <code>xnp21kai_sdl</code> is able to have a few
-				different window sizes, while <code>sdlnp21kai</code> cannot.
-			</p>
-		</li>
-		<li>
-			<p>
-				<code>sdlnp21kai</code> uses more resources.
-				Or at least can make your computer's fan spin up.
-			</p>
-		</li>
-	</ul>
 	<h2 id="adjust-settings">Settings to adjust before playing</h2>
 	<h3 id="adjust-settings-retroarch">RetroArch</h3>
 	<ol>
@@ -935,7 +688,7 @@ sed 's|#include &lt;SDL3/SDL.h&gt;|#include &lt;SDL2/SDL.h&gt;|g' -i compiler_ba
 				The following two settings are required for smooth gameplay:
 			</b></p>
 			<ul>
-				<li><b>CPU Clock Multiplier</b> = <code class="blocksmall">52</code></li>
+				<li><b>CPU Clock Multiplier</b><sup>*</sup> = <code class="blocksmall">30</code></li>
 				<li><b>RAM Size</b> = <code class="blocksmall">16</code></li>
 			</ul>
 			<p><b>Optional, but more authentic (or loud) music experience:</b></p>
@@ -951,7 +704,19 @@ sed 's|#include &lt;SDL3/SDL.h&gt;|#include &lt;SDL2/SDL.h&gt;|g' -i compiler_ba
 		<li><p>Install the <a href="#pc98-files">necessary font and ROM files</a></p></li>
 	</ol>
 	<p><sup>*</sup> Backspace key on keyboard</p>
-	<h3 id="adjust-settings-xnp21kai_sdl">xnp21kai_sdl</h3>
+	<h3 id="adjust-settings-np21kai">np21kai</h3>
+	<p>
+		<b>Note:</b>
+		<code class="blocksmall">np21kai</code>
+		is used as a placeholder for multiple variants
+		of standalone Neko Project II kai versions.
+		Examples include:
+		<code>xnp21kai</code>,
+		<code>np21kai_sdl</code>,
+		<code>sdlnp21kai</code>,
+		and
+		<code>wxnp21kai</code>
+	</p>
 	<ol>
 		<li>
 			<p>
@@ -962,7 +727,7 @@ sed 's|#include &lt;SDL3/SDL.h&gt;|#include &lt;SDL2/SDL.h&gt;|g' -i compiler_ba
 				<li>
 					<b>Emulator</b>
 					<ul>
-						<li><b>CPU</b><sup>*</sup> = <code class="blocksmall">2.4576MHz x 52</code></li>
+						<li><b>CPU</b><sup>*</sup> = <code class="blocksmall">2.4576MHz x 30</code></li>
 						<li>Architecture = <code class="blocksmall">PC-9801VX</code></li>
 						<li>Sampling Rate = <code class="blocksmall">44100 kHz</code></li>
 						<li><b>Buffer</b><sup class="warning">†</sup> = <code class="blocksmall">20 ms</code></li>
@@ -981,46 +746,22 @@ sed 's|#include &lt;SDL3/SDL.h&gt;|#include &lt;SDL2/SDL.h&gt;|g' -i compiler_ba
 			<p>
 				Install the
 				<a href="#pc98-files">necessary font and ROM files</a>
-				to <code class="blocksmall">~/.config/xnp21kai_sdl/</code>
+				to <code class="blocksmall">~/.config/np21kai/</code>
 			</p>
 		</li>
 	</ol>
 	<p><sup>*</sup>
-		The default multiplier of 20 should be enough for most systems,
-		but can result in slowdowns on sections with large amount
-		of enemies or danmaku.
+		The default multiplier of <code class="blocksmall">20</code>
+		is fine for HRtP and SoEW,
+		but a minimum of <code class="blocksmall">30</code>
+		is required for PoDD, LLS, and MS.
 	</p>
 	<p class="warning"><sup>†</sup>
-		Testing by the author in xnp21kai_sdl has shown that a buffer of
+		Testing by the author in np21kai has shown that a buffer of
 		<code>100</code> ms
 		or more will result in noticeable sound delay,
 		especially for sound effects.
 	</p>
-	<h3>sdlnp21kai</h3>
-	<p>The process is similar to <code>xnp21kai_sdl</code>, except for the following differences.</p>
-	<ul>
-		<li>
-			<p>
-				The maximum CPU multiplier is
-				<code class="blocksmall">32</code>
-			</p>
-		</li>
-		<li>
-			<p>
-				The sampling rate for <code>44100 kHz</code>
-				is visually rounded down to
-				<code class="blocksmall">44KHz</code>
-			</p>
-		</li>
-	</ul>
-	<p>
-		Also note that for some reason, sdlnp21kai does not save its settings
-		by default, so you may have to manually create a config folder for it.
-	</p>
-	<pre><code class="block">cd ~/.config</code></pre>
-	<pre><code class="block">mkdir sdlnp21kai</code></pre>
-	<pre><code class="block">touch np21kai.cfg</code></pre>
-	<p>This will also be relevant for the next section.</p>
 	<hr class="light">
 	<h1 id="pc98-files">ROM and font files</h1>
 	<h2 id="rom-files">ROM files</h2>
@@ -1043,7 +784,8 @@ sed 's|#include &lt;SDL3/SDL.h&gt;|#include &lt;SDL2/SDL.h&gt;|g' -i compiler_ba
 		However...
 	</p>
 	<h2 id="fonts">Font files</h2>
-	<p><b>Both Neko Project II Kai and DOSBox-X require a font file
+	<p><b>
+		Both Neko Project II Kai and DOSBox-X require a font file
 		in order to properly display Japanese characters.
 	</b></p>
 	<p>Some popular font files are available to download from here:</p>
@@ -1115,10 +857,10 @@ sed 's|#include &lt;SDL3/SDL.h&gt;|#include &lt;SDL2/SDL.h&gt;|g' -i compiler_ba
 		The AppImage uses a portable home directory. If not present within the same
 		directory as the AppImage, the default location will be used isntead.
 	</p>
-	<h3>xnp21kai_sdl</h3>
+	<h3>np21kai</h3>
 	<p>
 		Copy/move the font and ROM files to
-		<code class="blocksmall">~/.config/xnp21kai_sdl</code>.
+		<code class="blocksmall">~/.config/np21kai</code>.
 	</p>
 	<p>
 		If you are using a compatible font besides <code>FONT.ROM</code>,
@@ -1128,24 +870,26 @@ sed 's|#include &lt;SDL3/SDL.h&gt;|#include &lt;SDL2/SDL.h&gt;|g' -i compiler_ba
 		<li>
 			<p>
 				Edit <code class="blocksmall">fontfile</code>
-				in <code class="blocksmall">xnp21kai_sdlrc</code>
+				in <code class="blocksmall">np21kai.toml</code>
+				(or <code class="blocksmall">np21kairc</code> for older variants)
 				to the <i><b>absolute</b></i> filepath of the font.
 			</p>
 		</li>
 		<li>
 			<p>
 				Copy/move the font file to
-				<code class="blocksmall">~/.config/xnp21kai_sdl</code>.
-				Rename the file to <code class="blocksmall">font.bmp</code>
+				<code class="blocksmall">~/.config/np21kai</code>,
+				and rename the file to
+				<code class="blocksmall">font.bmp</code>
 				(case-insensitive).
 			</p>
 		</li>
 	</ul>
-	<h3>sdlnp21kai</h3>
+	<h3>np21kai</h3>
 	<p>
-		Similar to the process for <code>xnp21kai_sdl</code>,
+		Similar to the process for <code>np21kai</code>,
 		but the directory is
-		<code class="blocksmall">~/.config/sdlnp21kai</code>,
+		<code class="blocksmall">~/.config/np21kai</code>,
 		and the configuration file is
 		<code class="blocksmall">np21kai.cfg</code>.
 	</p>
@@ -1155,7 +899,7 @@ sed 's|#include &lt;SDL3/SDL.h&gt;|#include &lt;SDL2/SDL.h&gt;|g' -i compiler_ba
 	<ul>
 		<li><a href="#dosbox-x-running">DOSBox-X</a></li>
 		<li><a href="#np21kai-running-retroarch">Neko Project II Kai (RetroArch)</a></li>
-		<li><a href="xnp21kai_sdl-running">xnp21kai_sdl</a></li>
+		<li><a href="np21kai-running">np21kai</a></li>
 	</ul>
 	<p></p>
 	<h3>Disclaimer</h3>
@@ -1389,7 +1133,7 @@ sed 's|#include &lt;SDL3/SDL.h&gt;|#include &lt;SDL2/SDL.h&gt;|g' -i compiler_ba
 			</p>
 		</li>
 	</ol>
-	<h2 id="xnp21kai_sdl-running">xnp21kai_sdl</h2>
+	<h2 id="np21kai-running">np21kai</h2>
 	<ol>
 		<li><p>In the menu bar, select "HardDisk"</p></li>
 		<li><p>Choose <code>IDE0-0</code><sup>*</sup>, then "Open"</p></li>
@@ -1426,32 +1170,13 @@ sed 's|#include &lt;SDL3/SDL.h&gt;|#include &lt;SDL2/SDL.h&gt;|g' -i compiler_ba
 		<sup>*</sup>
 		If only <code>IDE0-0</code> or <code>IDE0-1</code> is loaded,
 		that will be the default drive.
-		If both are loaded, <code>xnp21kai_sdl</code>
+		If both are loaded, <code>np21kai</code>
 		will prompt you to choose a drive to boot after the memory check.
 	</p>
 	<p>
 		<sup>†</sup>
 		To switch to another <code>.hdi</code>, simply choose "Open" again.
 	</p>
-	<h2 id="sdlnp21kai-running">sdlnp21kai</h2>
-	<p>
-		Similar to <code>xnp21kai_sdl</code>,
-		but with the following differences:
-	</p>
-	<ul>
-		<li>
-			<p>
-				<code>IDE1</code>
-				and
-				<code>IDE2</code>
-				instead of
-				<code>IDE0-0</code>
-				and
-				<code>IDE0-1</code>,
-				respectively.
-			</p>
-		</li>
-	</ul>
 	<hr class="light">
 	<h1 id="savestates">Using savestates</h1>
 	<p>
@@ -1651,10 +1376,10 @@ sed 's|#include &lt;SDL3/SDL.h&gt;|#include &lt;SDL2/SDL.h&gt;|g' -i compiler_ba
 		To navigate between slots,
 		enter "State Slot" and navigate to your desired slot.
 	</p>
-	<h2>xnp21kai_sdl/sdlnp21kai</h2>
+	<h2>np21kai</h2>
 	<p>
 		To enable savestates, add the following line to
-		<code>xnp21kai_sdlrc</code> (or <code>np21kai.cfg</code>)
+		<code>np21kai.toml</code> (or <code>np21kai.cfg</code>)
 	</p>
 	<pre><code class="blocksmall">STATSAVE = true</code></pre>
 	<p>
@@ -1731,10 +1456,11 @@ sed 's|#include &lt;SDL3/SDL.h&gt;|#include &lt;SDL2/SDL.h&gt;|g' -i compiler_ba
 			</ul>
 		</li>
 	</ul>
-	<h3>xnp21kai_sdl/sdlnp21kai</h3>
+	<h3>np21kai</h3>
 	<ul>
 		<li>
-			<p>Your window position and size is not remembered!
+			<p>
+				Your window position and size is not remembered!
 			</p>
 		</li>
 		<li>
@@ -1745,7 +1471,7 @@ sed 's|#include &lt;SDL3/SDL.h&gt;|#include &lt;SDL2/SDL.h&gt;|g' -i compiler_ba
 		<li>
 			<p>
 				When ran from the terminal, closing the terminal emulator
-				will also close xnp21kai_sdl
+				will also close np21kai
 			</p>
 		</li>
 		<li>
@@ -1754,8 +1480,9 @@ sed 's|#include &lt;SDL3/SDL.h&gt;|#include &lt;SDL2/SDL.h&gt;|g' -i compiler_ba
 				button may not cause the program to stop running.
 			</p>
 			<p>
-				If that happens, kill the program via the
-				terminal or System Monitor.
+				If that happens, kill the program with
+				<code class="blocksmall">pkill np21kai</code>
+				or the System Monitor.
 			</p>
 		</li>
 	</ul>
@@ -1814,7 +1541,7 @@ sed 's|#include &lt;SDL3/SDL.h&gt;|#include &lt;SDL2/SDL.h&gt;|g' -i compiler_ba
 		→ Analog to Digital Type
 		→ Left Analog (Forced)
 	</p>
-	<h2>xnp21kai_sdl</h2>
+	<h2>np21kai</h2>
 	<h3>No sound!</h3>
 	<p>
 		Try stopping the program and run it again.
@@ -1829,7 +1556,7 @@ sed 's|#include &lt;SDL3/SDL.h&gt;|#include &lt;SDL2/SDL.h&gt;|g' -i compiler_ba
 	</p>
 	<p>
 		Testing by the author suggests that directly running
-		<code>xnp21kai_sdl</code> from <code>/usr/local/bin/</code>
+		<code>np21kai</code> from <code>/usr/local/bin/</code>
 		may solve this issue if it repeatedly happens.
 	</p>
 	<h3>Fullscreen isn't fullscreen!</h3>
@@ -1838,7 +1565,7 @@ sed 's|#include &lt;SDL3/SDL.h&gt;|#include &lt;SDL2/SDL.h&gt;|g' -i compiler_ba
 	<h1>Additional Resources and References</h1>
 	<ul>
 		<li>
-			<a href="https://dosbox-x.com/wiki/Guide%3APC%E2%80%9098-emulation-in-DOSBox%E2%80%90X">DOSBox-X</a>
+			<a href="https://joncampbell123.github.io/dosbox-x/wiki/Guide%3APC%E2%80%9098-emulation-in-DOSBox%E2%80%90X">DOSBox-X</a>
 			| PC-98 setup
 		</li>
 		<li>
@@ -1919,9 +1646,17 @@ sed 's|#include &lt;SDL3/SDL.h&gt;|#include &lt;SDL2/SDL.h&gt;|g' -i compiler_ba
 			<a href="https://github.com/daichungus/touhoulinuxguide">GitHub</a>
 		</p>
 		<hr class="light">
-		Last updated: 2026-11-20 -- Fixed typos about startbanner and np2kai supported file formats, add changelog
+		Last update: 2026-12-16
+		---
+		Removed np21kai compiling section,
+		lowered recommended CPU multiplier for np21kai,
+		consolidated names for standalone np21kai variants,
+		new Arch Linux install commands for DOSBox-X
 		<br>
-		Previous update: 2026-10-16 -- Small restructuring of environment setup
+		Previous update: 2026-11-20
+		---
+		Fixed typos about startbanner and np2kai supported file formats,
+		add changelog
 	</footer>
 </body>
 
