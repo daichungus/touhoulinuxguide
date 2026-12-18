@@ -174,7 +174,7 @@ work. If not, see <https://creativecommons.org/licenses/by-sa/4.0/>.
 		<li><p>Considered a better choice for serious runs for some people (closer accuracy)</p></li>
 		<li><p>Available as a RetroArch core (better controller support in the menu)</p></li>
 		<li><p>Savestates are significantly easier to save and load</p></li>
-		<li><p>Can be built from source as <code>np21kai</code></p></li>
+		<li><p>Can be built from source as a standalone binary</p></li>
 	</ul>
 	<h3>Cons</h3>
 	<ul>
@@ -550,7 +550,6 @@ A:</code></pre>
 			<p>
 				In addition, the AUR package only helps to automate building
 				the program from source, so it's not guaranteed to work.
-				(see below section).
 			</p>
 		</li>
 		<li>
@@ -707,15 +706,21 @@ A:</code></pre>
 	<h3 id="adjust-settings-np21kai">np21kai</h3>
 	<p>
 		<b>Note:</b>
+		Throughout this section,
 		<code class="blocksmall">np21kai</code>
-		is used as a placeholder for multiple variants
-		of standalone Neko Project II kai versions.
-		Examples include:
+		is used as a generic reference to the
+		standalone version of Neko Project II kai.
+		The actual executable name may vary depending
+		on the frontend, source revision, and build configuration.
+		Examples include
 		<code>xnp21kai</code>,
-		<code>np21kai_sdl</code>,
 		<code>sdlnp21kai</code>,
-		and
-		<code>wxnp21kai</code>
+		<code>wxnp21kai</code>,
+		and older variants such as
+		<code>np21kai_sdl</code>.
+		<br>
+		Use the actual executable name provided by
+		your package or build.
 	</p>
 	<ol>
 		<li>
@@ -729,7 +734,7 @@ A:</code></pre>
 					<ul>
 						<li><b>CPU</b><sup>*</sup> = <code class="blocksmall">2.4576MHz x 30</code></li>
 						<li>Architecture = <code class="blocksmall">PC-9801VX</code></li>
-						<li>Sampling Rate = <code class="blocksmall">44100 kHz</code></li>
+						<li>Sampling Rate = <code class="blocksmall">44100 Hz</code></li>
 						<li><b>Buffer</b><sup class="warning">†</sup> = <code class="blocksmall">20 ms</code></li>
 					</ul>
 				</li>
@@ -790,16 +795,20 @@ A:</code></pre>
 	</b></p>
 	<p>Some popular font files are available to download from here:</p>
 	<h3>Anex86-compatible fonts</h3>
-	<p class="recommended">Recommended for DOSBox-X</p>
 	<ul>
-		<li><a href="./fonts/FREECG98.BMP" download>FREECG98 font</a><sup class="warning"><b>*</b></sup></li>
-		<li><a href="../nonfree/fonts/ANEX86.BMP" download>Anex86 font</a></li>
+		<li>
+			<a href="./fonts/FREECG98.BMP" download>FREECG98 font</a>
+			<sup class="warning"><b>*</b></sup>
+		</li>
+		<li>
+			<a href="../nonfree/fonts/ANEX86.BMP" download>Anex86 font</a>
+			<span class="recommended"><b>(recommended font)</b></span>
+		</li>
 	</ul>
 	<p><b class="warning"><sup>*</sup>
-		The FREECG98 font does not work with Neko Project II Kai.
+		Does not work with Neko Project II Kai.
 	</b></p>
 	<h3>Neko Project-compatible fonts</h3>
-	<p class="recommended">Recommended for Neko Project II Kai.</p>
 	<ul>
 		<li><a href="../nonfree/fonts/FONT.BMP" download>Neko Project II font</a></li>
 		<li><a href="./fonts/FONTW.BMP" download>Neko Project 21/W font</a></li>
@@ -871,7 +880,7 @@ A:</code></pre>
 			<p>
 				Edit <code class="blocksmall">fontfile</code>
 				in <code class="blocksmall">np21kai.toml</code>
-				(or <code class="blocksmall">np21kairc</code> for older variants)
+				(or <code>np21kairc</code>, <code>np21kai.cfg</code>, etc.)
 				to the <i><b>absolute</b></i> filepath of the font.
 			</p>
 		</li>
@@ -885,14 +894,6 @@ A:</code></pre>
 			</p>
 		</li>
 	</ul>
-	<h3>np21kai</h3>
-	<p>
-		Similar to the process for <code>np21kai</code>,
-		but the directory is
-		<code class="blocksmall">~/.config/np21kai</code>,
-		and the configuration file is
-		<code class="blocksmall">np21kai.cfg</code>.
-	</p>
 	<hr class="light">
 	<h1 id="running-pc98-touhou">Running the PC-98 Touhou games</h1>
 	<p>Hyperlinks to specific instructions:</p>
@@ -1481,7 +1482,7 @@ A:</code></pre>
 			</p>
 			<p>
 				If that happens, kill the program with
-				<code class="blocksmall">pkill np21kai</code>
+				<code class="blocksmall">pkill</code>
 				or the System Monitor.
 			</p>
 		</li>
